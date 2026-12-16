@@ -6,24 +6,27 @@
 <title>Premios del grupo</title>
 <meta name="claude:search" content="Web app que convierte el chat exportado de un grupo de WhatsApp en una entrega de premios del año: quién manda más audios, quién revive el grupo, quién borra mensajes. Genera placas verticales para historias, todo procesado en el navegador. Parecido a un Wrapped o resumen anual de chats.">
 <meta name="description" content="Subí el chat de tu grupo de WhatsApp y descubrí quién gana cada premio del año: audios, madrugadas, mensajes borrados y más. Gratis, sin registro y sin subir tu chat a ningún servidor.">
-<meta name="theme-color" content="#ff3d2e">
+<meta name="theme-color" content="#5b3df5">
 <style>
-@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rubik;src:url(fonts/rubik-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Rubik;src:url(fonts/rubik-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-800.woff2) format("woff2");font-weight:800;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#141414,#f4f4f4);--soft:light-dark(#f3f1ee,#1c1c1c);--line:light-dark(#e2ded8,#2c2c2c);--red:#ff3d2e;--yel:#ffe14d;--blu:#2546f0}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#141414,#f4f4f4);--soft:light-dark(#f3f1ee,#1c1c1c);--line:light-dark(#e2ded8,#2c2c2c);--vio:#5b3df5;--yel:#ffe14d;--pink:#ff8fc8;--blu:#2546f0}
+[hidden]{display:none!important}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.08;margin:0 0 .4em;letter-spacing:.01em}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;font-weight:900;line-height:1.08;margin:0 0 .4em;letter-spacing:-.01em}
 h2{font-size:clamp(32px,5vw,48px)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
 button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:3px}
 input,select{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.ad{border:2px dashed var(--line);border-radius:12px;min-height:110px;display:grid;place-items:center;color:light-dark(#8a857e,#777);font-size:13px;margin:28px auto}
+/* Los espacios de AdSense quedan ocultos hasta que pegues el código adentro */
+.ad{display:none;margin:28px auto}.ad:has(ins){display:block}
 .app .web-only,body:not(.app) .app-only{display:none!important}
 .app{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -33,41 +36,61 @@ input,select{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-
 <script>if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())document.body.classList.add('app')</script>
 
 <style>
-.top{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top)}
+.top{background:var(--vio);color:#fff;padding-top:env(safe-area-inset-top);position:relative;overflow:hidden}
+.top .wrap{position:relative;z-index:1}
 .top nav{display:flex;justify-content:space-between;align-items:center;padding-block:14px;gap:12px}
-.logo{font:24px Anton,sans-serif;color:#fff;text-decoration:none}
-.top nav a:not(.logo){color:#fff;font-weight:600}
+.logo{font:900 22px Rubik,sans-serif;color:#141414;background:var(--yel);padding:4px 12px;border-radius:10px;text-decoration:none;transform:rotate(-2deg);display:inline-block}
+.top nav a:not(.logo){color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
+.logo{white-space:nowrap}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(20px,6vw,72px) clamp(40px,7vw,96px)}
-.hero h1{font-size:clamp(44px,7.4vw,92px);text-transform:uppercase;line-height:1.14}
+.hero h1{font-size:clamp(40px,6.6vw,84px);text-transform:uppercase;line-height:1.22}
+.hl{background:var(--yel);color:#141414;padding:0 .14em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;display:inline;animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.hl2{background:#fff;color:var(--vio);animation-delay:.15s}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.lead{background:rgba(20,20,20,.28);border-radius:14px;padding:12px 16px;animation:up .7s .3s both}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:0 0 24px}
-.drop{display:block;background:#fff;color:#141414;border-radius:20px;padding:22px;border:3px solid #141414;box-shadow:8px 8px 0 #141414;cursor:pointer}
+.drop{display:block;background:#fff;color:#141414;border-radius:20px;padding:22px;border:3px solid #141414;box-shadow:8px 8px 0 #141414;cursor:pointer;transition:transform .15s,box-shadow .15s;animation:up .7s .45s both}
+.drop:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 #141414}
 .drop.on{background:var(--yel)}
-.drop b{display:block;font:28px Anton,sans-serif;margin-bottom:4px}
+.drop b{display:block;font:900 26px Rubik,sans-serif;margin-bottom:4px}
 .drop input{position:absolute;width:1px;height:1px;opacity:0}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
 .row button,.row .btn{color:#fff}
 .hero .priv{font-size:14px;opacity:.92;margin:16px 0 0}
-.mock{justify-self:center;width:min(100%,330px);aspect-ratio:9/16;background:var(--yel);color:#141414;border-radius:22px;padding:28px 24px;position:relative;overflow:hidden;transform:rotate(3deg);box-shadow:-14px 14px 0 #141414;display:flex;flex-direction:column}
-.mock::before{content:"";position:absolute;right:-90px;top:-90px;width:220px;height:220px;border-radius:50%;background:var(--red)}
+.stage{justify-self:center;width:min(100%,330px);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-14px) rotate(-1deg)}}
+.mock{width:100%;aspect-ratio:9/16;background:var(--yel);color:#141414;border-radius:22px;padding:28px 24px;position:relative;overflow:hidden;box-shadow:-14px 14px 0 #141414;display:flex;flex-direction:column;transition:background .5s}
+.mock.flip{animation:flip .6s ease}
+@keyframes flip{0%{transform:rotateY(0)}50%{transform:rotateY(90deg) scale(.96)}100%{transform:rotateY(0)}}
+.mock>*{position:relative}
+.mock::before{content:"";position:absolute;right:-90px;top:-90px;width:220px;height:220px;border-radius:50%;background:var(--acc,var(--vio));transition:background .5s}
 .mock small{font-weight:800;font-size:12px;position:relative}
-.mock .aw{font:clamp(40px,4.6vw,52px)/1 Anton,sans-serif;text-transform:uppercase;margin-top:auto}
+.mock .aw{font:900 clamp(34px,4vw,44px)/1.02 Rubik,sans-serif;text-transform:uppercase;margin-top:auto}
 .mock .d{font-size:13px;margin:8px 0 16px}
 .mock .w{background:#141414;color:#fff;border-radius:14px;padding:14px}
 .mock .w span{font-size:12px;opacity:.8}
-.mock .w strong{display:block;font:34px/1 Anton,sans-serif;margin:4px 0}
+.mock .w strong{display:block;font:900 32px/1.05 Rubik,sans-serif;margin:4px 0}
 .mock .foot{font-size:11px;font-weight:600;margin-top:14px}
 .tag{font-size:13px;text-align:center;margin-top:22px;opacity:.9}
+.conf{position:absolute;border-radius:50%;opacity:.9;animation:drift 9s ease-in-out infinite}
+.conf.sq{border-radius:6px}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,-26px) rotate(140deg)}}
 .steps{margin:0 0 18px;padding-left:1.3em;font-size:17px}
 .steps li{margin-bottom:6px}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.mock{width:min(78%,300px)}.app .mock,.app .tag{display:none}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.mock{width:min(78%,300px)}.app .stage,.app .tag{display:none}}
 </style>
 <header class="top">
+  <span class="conf" style="width:26px;height:26px;background:var(--yel);left:6%;top:70%" aria-hidden="true"></span>
+  <span class="conf sq" style="width:18px;height:18px;background:var(--pink);left:46%;top:14%;animation-delay:-3s" aria-hidden="true"></span>
+  <span class="conf" style="width:14px;height:14px;background:#fff;left:58%;top:82%;animation-delay:-5s" aria-hidden="true"></span>
+  <span class="conf sq" style="width:22px;height:22px;background:var(--yel);right:4%;top:22%;animation-delay:-2s" aria-hidden="true"></span>
+  <span class="conf" style="width:40px;height:40px;background:var(--pink);right:10%;bottom:8%;animation-delay:-6s" aria-hidden="true"></span>
   <div class="wrap">
     <nav><a class="logo" href="#">Premios del grupo</a><a href="#como">Cómo exportar</a></nav>
     <div class="hero">
       <div>
-        <h1>Los premios del año de tu grupo</h1>
-        <p>Subí el chat exportado de tu grupo de WhatsApp y descubrí quién se lleva el premio al audio infinito, a la madrugada, al mensaje borrado y a revivir el grupo. Te armamos las placas listas para historias y para mandar al grupo.</p>
+        <h1><span class="hl">Los premios del año</span> <span class="hl hl2">de tu grupo</span></h1>
+        <p class="lead">Subí el chat exportado de tu grupo de WhatsApp y descubrí quién se lleva el premio al audio infinito, a la boca sucia, al mensaje borrado y a revivir el grupo. Te armamos las placas listas para historias y para mandar al grupo.</p>
         <ol class="steps app-only">
           <li>En WhatsApp abrí el grupo → ⋮ → Más → <b>Exportar chat</b> → <b>Sin archivos</b>.</li>
           <li>En el menú de compartir elegí <b>Premios del grupo</b>. Listo.</li>
@@ -84,13 +107,13 @@ input,select{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-
         <p class="priv">Tu chat no sale de tu celular: se lee y se analiza en el dispositivo, no se sube a ningún servidor.</p>
       </div>
       <div>
-        <div class="mock" aria-hidden="true">
+        <div class="stage"><div class="mock" id="mock" aria-hidden="true">
           <small>PREMIOS DEL GRUPO 2026</small>
-          <div class="aw">Premio Audio infinito</div>
-          <div class="d">Más audios mandados en todo el año</div>
-          <div class="w"><span>Se lo lleva</span><strong>Lucho</strong><span>412 audios</span></div>
+          <div class="aw" id="mk-aw">Premio Audio infinito</div>
+          <div class="d" id="mk-d">Más audios mandados en todo el año</div>
+          <div class="w"><span>Se lo lleva</span><strong id="mk-n">Lucho</strong><span id="mk-v">412 audios</span></div>
           <div class="foot">Premios del grupo</div>
-        </div>
+        </div></div>
         <div class="tag">Así se ven las placas (ejemplo inventado)</div>
       </div>
     </div>
@@ -107,10 +130,10 @@ input,select{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-
 .ctrl input{width:min(320px,100%)}
 .ctrl button{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 20px;font-size:15px}
-.stats strong{font:30px/1 Anton,sans-serif;display:block}
+.stats strong{font:900 30px/1 Rubik,sans-serif;display:block}
 .lock{display:none;background:var(--yel);color:#141414;border-radius:18px;padding:18px;margin:0 0 20px;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .lock.on{display:flex}
-.lock b{font:24px/1.1 Anton,sans-serif;display:block}
+.lock b{font:900 22px/1.15 Rubik,sans-serif;display:block}
 .lock button{background:#141414;color:#fff;border-color:#141414}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .grid button{padding:0;border:0;border-radius:14px;overflow:hidden;display:block;min-height:0;position:relative;box-shadow:0 2px 0 var(--line)}
@@ -242,11 +265,16 @@ const AdMob=plug('AdMob'),Share=plug('Share'),FS=plug('Filesystem'),AppP=plug('A
 const HOST=(()=>{const h=location.hostname||'';return(IS_APP||!h||/claude|anthropic|localhost|usercontent|sandbox|^\d/.test(h))?'':h.replace(/^www\./,'')})();
 const WEB=CFG.webUrl||(HOST?'https://'+HOST+location.pathname.replace(/[^/]*$/,''):'');
 const SHARE_LINK=IS_APP||CFG.playPublished?CFG.playUrl:WEB;
-const FOOT=IS_APP||!HOST?'Premios del grupo · Gratis en Google Play':'Hacé los de tu grupo en '+HOST;
-const LOCKS=IS_APP; // en la web todo queda abierto para que circule; en la app los premios picantes se desbloquean con un video
+const FOOT=IS_APP?'Premios del grupo · Gratis en Google Play':HOST?'Hacé los de tu grupo en '+HOST:'Premios del grupo';
+const LOCKS=IS_APP;
+{const M=[['Audio infinito','Más audios mandados en todo el año','Lucho','412 audios','#ffe14d','#5b3df5'],['Boca sucia','Más puteadas en todo el año','Tincho','312 puteadas','#ff8fc8','#5b3df5'],['Arrepentimiento','Más mensajes borrados','Nico','57 mensajes borrados','#fff','#ffe14d'],['Resurrección','Revivió el grupo después de horas de silencio','Flor','64 resurrecciones','#ffe14d','#ff8fc8']];
+ let k=0;const mk=$('#mock');
+ if(mk&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{k=(k+1)%M.length;const m=M[k];mk.classList.remove('flip');void mk.offsetWidth;mk.classList.add('flip');
+  setTimeout(()=>{$('#mk-aw').textContent='Premio '+m[0];$('#mk-d').textContent=m[1];$('#mk-n').textContent=m[2];$('#mk-v').textContent=m[3];mk.style.background=m[4];mk.style.setProperty('--acc',m[5])},300)},3200);} // en la web todo queda abierto para que circule; en la app los premios picantes se desbloquean con un video
 if(!IS_APP&&CFG.playPublished){const a=$('#playlink');a.href=CFG.playUrl;a.hidden=false}
 
-const PAL=[{bg:'#ff3d2e',ink:'#fff',acc:'#ffe14d',box:'#141414',bink:'#fff'},{bg:'#ffe14d',ink:'#141414',acc:'#ff3d2e',box:'#141414',bink:'#fff'},{bg:'#2546f0',ink:'#fff',acc:'#ff8fc8',box:'#fff',bink:'#141414'},{bg:'#ff8fc8',ink:'#141414',acc:'#2546f0',box:'#141414',bink:'#fff'},{bg:'#141414',ink:'#fff',acc:'#ff3d2e',box:'#ffe14d',bink:'#141414'}];
+const PAL=[{bg:'#5b3df5',ink:'#fff',acc:'#ffe14d',box:'#141414',bink:'#fff'},{bg:'#ffe14d',ink:'#141414',acc:'#5b3df5',box:'#141414',bink:'#fff'},{bg:'#ff8fc8',ink:'#141414',acc:'#5b3df5',box:'#141414',bink:'#fff'},{bg:'#2546f0',ink:'#fff',acc:'#ff8fc8',box:'#fff',bink:'#141414'},{bg:'#141414',ink:'#fff',acc:'#5b3df5',box:'#ffe14d',bink:'#141414'}];
+const DF='Rubik';
 
 const AW=[
  {k:'n',t:'Alma del grupo',d:'Quien más mensajes mandó',u:['mensaje','mensajes']},
@@ -256,8 +284,11 @@ const AW=[
  {k:'stk',t:'Sticker de oro',d:'Más stickers mandados',u:['sticker','stickers']},
  {k:'img',t:'Paparazzi',d:'Más fotos compartidas',u:['foto','fotos']},
  {k:'media',t:'Multimedia',d:'Más audios, fotos y stickers juntos',u:['archivo','archivos']},
- {k:'link',t:'Influencer',d:'Más links compartidos',u:['link','links']},
- {k:'night',t:'Búho',d:'Más mensajes entre la 1 y las 6 de la mañana',u:['mensaje de madrugada','mensajes de madrugada'],hot:1},
+ {k:'esc',t:'Escabio',d:'Quien más habló de birra, fernet y previas',u:['mensaje de escabio','mensajes de escabio']},
+ {k:'caps',t:'A los gritos',d:'Más mensajes escritos TODO EN MAYÚSCULAS',u:['grito','gritos']},
+ {k:'bajo',t:'Me bajo',d:'Quien más veces canceló un plan',u:['plan cancelado','planes cancelados']},
+ {k:'ins',t:'Boca sucia',d:'Más puteadas en todo el año',u:['puteada','puteadas'],hot:1},
+ {k:'minas',t:'Pajín',d:'Quien más habló de minas',u:['mención','menciones'],hot:1},
  {k:'revive',t:'Resurrección',d:'Más veces que revivió el grupo después de 8 horas de silencio',u:['resurrección','resurrecciones'],hot:1},
  {k:'burst',t:'Ametralladora',d:'Más rachas de 5 mensajes seguidos sin que nadie conteste',u:['ráfaga','ráfagas'],hot:1},
  {k:'del',t:'Arrepentimiento',d:'Más mensajes borrados',u:['mensaje borrado','mensajes borrados'],hot:1},
@@ -267,6 +298,13 @@ const AW=[
 ];
 $('#awlist').innerHTML=AW.map(a=>`<li><b>Premio ${esc(a.t)}</b>${esc(a.d)}</li>`).join('');
 
+/* Premios nuevos: palabras que se buscan (sin tildes, en minúscula) */
+const RX_INS=/[^a-z](?:boludo|boluda|boludos|boludas|boludez|pelotud[a-z]*|forr[oa]s?|concha[a-z]*|conchud[a-z]*|puta|putas|putear|puteada|la puta madre|mierda[a-z]*|carajo|chot[oa]s?|verga|pija[a-z]*|garch[a-z]*|cagar|cagad[a-z]*|cagon[a-z]*|culo|culiad[a-z]*|orto|sorete[a-z]*|gil|giles|hdp|lpm|lpqtp|lpmqtp|ctm|ptm|lcdtm)(?=[^a-z])/g;
+const RX_ESC=/[^a-z](?:birra[a-z]*|cerveza[a-z]*|fernet[a-z]*|escabi[a-z]*|vino|vinito|previa|chupar|en pedo|mamad[oa]s?|borrach[a-z]*|gancia|vodka|tragos?|escabiar)[^a-z]/;
+const RX_BAJO=/[^a-z](?:me bajo|me re bajo|(?:hoy|manana|al final|esta vez) no puedo|no puedo (?:ir|hoy|ese dia|el finde)|no voy|no llego|no creo que llegue|cancelo|hoy no|otro dia lo hacemos|me quede dormid[oa]|no me da|me colgue|no me esperen|arranquen sin mi)[^a-z]/;
+const RX_MINAS=/[^a-z](?:mina|minas|minita|minitas|piba|pibas|pibita|chica|chicas|novia|novias|jermu|potra|potras|diosa|morocha|rubia|colorada|ex novia|mi ex)[^a-z]/;
+const RX_LA=/[^a-z]la (?:sol|luna|paz|pilar|ro|jose|mar|ale)[^a-z]/;
+const FEM=('agustina agus camila cami sofia sofi valentina vale martina tini lucia luli florencia flor micaela mica julieta juli carolina caro antonella anto milagros mili rocio belen belu victoria vicky catalina cata paula pau daniela dani natalia nati romina melina meli brenda abril candela cande delfina delfi josefina jose guadalupe guada juana emilia mia isabella isa lara morena more aldana ailen ana maria laura silvina gabriela gabi mariana valeria lorena vanesa jesica yanina noelia cecilia ceci andrea carla clara constanza coni celeste tamara tami macarena maca eugenia euge malena male lola bianca jazmin zoe renata olivia emma ambar kiara priscila pri yamila yami jimena jime ludmila ludmi lourdes lu nahir trinidad trini serena ornella aylen dalma solange xiomara tiziana estefania tefi barbara karen evelyn azul').split(' ').filter(n=>!['jose','ale','lu','mar','paz','sol','luna'].includes(n));
 const STOP=new Set(('que de la el en los las por una con para pero esta este como mas más bien hay son todo jaja hoy ahi ahí cuando estoy está tengo tiene fue ser hacer voy vamos nada algo porque donde quien quién qué cómo tambien también muy ese esa eso estos esas esos aca acá alla allá solo sólo entonces les sus mis tus sin sobre hasta desde entre cada otro otra otros dale bueno igual onda bue nunca siempre ahora despues después antes mañana tarde noche vez veces cosa cosas hola chau omitido omitida omitidos multimedia mensaje elimino eliminó eliminaste editó edito archivo adjunto null https http www com era estaba estar estás estas tenes tenés vos sos soy che jajaja jajajaja creo digo dice hace tipo mismo misma todos todas toda ella ellos nosotros alguien alguno alguna podes podés puedo puede quiero queres querés sabes sabés sabe tenemos dijo gracias audio imagen sticker video').split(' '));
 
 function norm(s){return s.replace(/[   ]/g,' ').replace(/[‎‏‪-‮﻿]/g,'')}
@@ -287,7 +325,7 @@ function parse(text){
 function mask(w){if(!/^\+?[\d\s\-()]{7,}$/.test(w))return w;const d=w.replace(/\D/g,'');return(w[0]==='+'?'+':'')+d.slice(0,2)+' ••• '+d.slice(-4)}
 
 function analyze(msgs){
- const P={};const get=w=>P[w]||(P[w]={name:w,n:0,audio:0,img:0,stk:0,media:0,del:0,edit:0,laugh:0,night:0,early:0,link:0,words:0,txt:0,revive:0,burst:0});
+ const P={};const get=w=>P[w]||(P[w]={name:w,ins:0,minas:0,esc:0,caps:0,bajo:0,n:0,audio:0,img:0,stk:0,media:0,del:0,edit:0,laugh:0,night:0,early:0,link:0,words:0,txt:0,revive:0,burst:0});
  const hours=Array(24).fill(0),days={},emo={},words={};let prev=null,run=0;
  for(const m of msgs){
   const p=get(m.who),s=m.txt,h=m.t.getHours();p.n++;hours[h]++;
@@ -304,13 +342,22 @@ function analyze(msgs){
   if(/se edit[oó] este mensaje|this message was edited|<editado>/i.test(s))p.edit++;
   if(/https?:\/\//i.test(s))p.link++;
   if(/(ja){2,}|(je){2,}|jsjs|jajs|\bxd\b|😂|🤣/i.test(s))p.laugh++;
+  const t=' '+s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')+' ';
+  p.ins+=(t.match(RX_INS)||[]).length;
+  if(RX_ESC.test(t))p.esc++;
+  if(RX_BAJO.test(t))p.bajo++;
+  {const L=s.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,'');if(L.length>=6&&L===L.toUpperCase()&&!/^([JH][AEIS])+[JH]?[AEIS]?$/.test(L))p.caps++}
+  m.t2=t;
   for(const e of s.match(/\p{Extended_Pictographic}/gu)||[])emo[e]=(emo[e]||0)+1;
   const ws=s.replace(/<[^>]*>/g,'').replace(/https?:\/\/\S+/g,'').toLowerCase().match(/[a-záéíóúñü]+/g)||[];
   p.words+=ws.length;p.txt++;
   for(const w of ws)if(w.length>=4&&!STOP.has(w)&&!/^(ja|je|js|aj)+[ajs]*$/.test(w))words[w]=(words[w]||0)+1;
  }
  const ppl=Object.values(P);
- const names=new Set(ppl.flatMap(p=>p.name.toLowerCase().split(/\s+/)));
+ const names=new Set(ppl.flatMap(p=>p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/\s+/)));
+ const fem=FEM.filter(n=>!names.has(n));
+ const RX_FEM=new RegExp('[^a-z](?:'+fem.join('|')+')[^a-z]');
+ for(const m of msgs)if(m.t2&&(RX_MINAS.test(m.t2)||RX_FEM.test(m.t2)||RX_LA.test(m.t2)))P[m.who].minas++;
  for(const p of ppl)p.avg=p.txt>=20?p.words/p.txt:0;
  const typed=ppl.some(p=>p.audio+p.img+p.stk>0);
  const awards=[];
@@ -333,9 +380,9 @@ function analyze(msgs){
 
 /* ---------- placas ---------- */
 let fontsOk=null;
-function fonts(){return fontsOk||(fontsOk=Promise.all([document.fonts.load('150px Anton'),document.fonts.load('800 48px Inter'),document.fonts.load('700 40px Inter'),document.fonts.load('600 40px Inter'),document.fonts.load('400 40px Inter')]).catch(()=>{}))}
+function fonts(){return fontsOk||(fontsOk=Promise.all([document.fonts.load('900 150px Rubik'),document.fonts.load('800 48px Inter'),document.fonts.load('700 40px Inter'),document.fonts.load('600 40px Inter'),document.fonts.load('400 40px Inter')]).catch(()=>{}))}
 function wrap(x,t,max){const out=[];let line='';for(const w of String(t).split(' ')){const tt=line?line+' '+w:w;if(x.measureText(tt).width>max&&line){out.push(line);line=w}else line=tt}if(line)out.push(line);return out}
-function fit(x,t,fam,size,max){do{x.font=size+'px '+fam}while(x.measureText(t).width>max&&(size-=4)>40);return size}
+function fit(x,t,fam,size,max){do{x.font='900 '+size+'px '+fam}while(x.measureText(t).width>max&&(size-=4)>40);return size}
 function base(i){
  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');const p=PAL[i%PAL.length];
  x.fillStyle=p.bg;x.fillRect(0,0,1080,1920);
@@ -348,14 +395,14 @@ function base(i){
 function card(w,i){
  const{c,x,p}=base(i);const a=w.a;
  x.fillStyle=p.ink;x.font='600 44px Inter';x.fillText('Premio',80,520);
- const T=a.t.toUpperCase();let fs=160;do{x.font=fs+'px Anton'}while(Math.max(...T.split(' ').map(w=>x.measureText(w).width))>920&&(fs-=8)>80);
+ const T=a.t.toUpperCase();let fs=150;do{x.font='900 '+fs+'px '+DF}while(Math.max(...T.split(' ').map(w=>x.measureText(w).width))>920&&(fs-=8)>80);
  const tl=wrap(x,T,920);let y=520+fs;
  for(const l of tl){x.fillText(l,80,y);y+=Math.round(fs*1.05)}
  x.font='400 46px Inter';for(const l of wrap(x,a.d,900)){x.fillText(l,80,y-40);y+=60}
  y+=30;
  const bh=400;x.fillStyle=p.box;rr(x,60,y,960,bh,36);x.fill();
  x.fillStyle=p.bink;x.font='600 40px Inter';x.fillText('Se lo lleva',110,y+86);
- const[name,val]=w.rank[0];fit(x,name,'Anton',130,860);x.fillText(name,110,y+230);
+ const[name,val]=w.rank[0];fit(x,name,DF,120,860);x.fillText(name,110,y+230);
  x.font='800 52px Inter';x.fillText(val2(a,val),110,y+325);
  y+=bh+90;x.fillStyle=p.ink;x.font='600 42px Inter';
  w.rank.slice(1).forEach(([n,v],j)=>{const t=(j+2)+'. '+n;const s=' · '+val2(a,v);let tt=t;while(x.measureText(tt+s).width>920&&tt.length>4)tt=tt.slice(0,-2);x.fillText(tt+(tt!==t?'…':'')+s,80,y);y+=66});
@@ -363,7 +410,7 @@ function card(w,i){
 }
 function summary(r){
  const{c,x,p}=base(4);
- x.fillStyle=p.ink;x.font='170px Anton';x.fillText('EL AÑO',80,560);x.fillText('EN NÚMEROS',80,730);
+ x.fillStyle=p.ink;fit(x,'EN NÚMEROS',DF,150,920);x.fillText('EL AÑO',80,560);x.fillText('EN NÚMEROS',80,720);
  const rows=[[fmt(r.total),'mensajes entre '+r.ppl+(r.ppl===1?' persona':' personas')]];
  if(r.topDay)rows.push([diaCorto(r.topDay[0]),fmt(r.topDay[1])+' mensajes: el día más intenso']);
  rows.push([r.topH+' h','la hora en que más se habla']);
@@ -371,7 +418,7 @@ function summary(r){
  if(r.topE.length)rows.push([r.topE.join(' '),'los emojis del año']);
  if(r.champ)rows.push([r.champ[0],'más premiado ('+r.champ[1]+(r.champ[1]===1?' premio':' premios')+')']);
  let y=900;
- for(const[a,b]of rows){x.fillStyle=p.box;fit(x,a,'Anton',88,920);x.fillText(a,80,y);x.fillStyle=p.ink;x.font='400 38px Inter';x.fillText(b,80,y+50);y+=150}
+ for(const[a,b]of rows){x.fillStyle=p.box;fit(x,a,DF,80,920);x.fillText(a,80,y);x.fillStyle=p.ink;x.font='400 38px Inter';x.fillText(b,80,y+50);y+=150}
  return c;
 }
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
@@ -451,6 +498,11 @@ function demo(){
   else if(who==='Nico'&&q<.2)txt='miren esto https://example.com/video';
   else if(who==='Tincho'&&q<.3)txt=pick(L);
   else if(who==='Agus'&&q<.08)txt=pick(F)+' <Se editó este mensaje.>';
+  else if(who==='Nico'&&q<.32)txt=pick(['vieron lo que subió la Sofi?','che la mina del bar me habló','Juli preguntó por mí??','la piba de la facu me sigue','qué diosa la morocha del gimnasio']);
+  else if(who==='Tincho'&&q<.42)txt=pick(['JAJAJAJ boludo','qué forro que sos','la puta madre llueve','andá a cagar jajaja','no seas boludo']);
+  else if(who==='Agus'&&q<.25)txt=pick(['me bajo, perdón','hoy no puedo','arranquen sin mí','me quedé dormido','no llego, otro día lo hacemos']);
+  else if(who==='Flor'&&q<.5)txt=pick(['QUÉ GOLAZO','NO PUEDO MÁS','VAMOOOS','ESTÁN LOCOS']);
+  else if(who==='Lucho'&&q<.45)txt=pick(['quién trae la birra?','fernet o birra?','previa en lo de Nico','ayer terminé en pedo']);
   else if(q<.05)txt='audio omitido';
   out.push(`${pad(t.getDate())}/${pad(t.getMonth()+1)}/26, ${pad(t.getHours())}:${pad(t.getMinutes())} - ${who}: ${txt}`);
   const g=r();t=new Date(+t+(g<.72?1+r()*9:g<.95?30+r()*150:480+r()*700)*60e3);
