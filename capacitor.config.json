@@ -1,0 +1,10 @@
+{
+  "appId": "app.premiosdelgrupo",
+  "appName": "Premios del grupo",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "initialViewportFitValueHint": "cover" },
+    "CapacitorShareTarget": { "cleanupSharedFiles": true }
+  }
+}

@@ -1,0 +1,98 @@
+FICHA DE GOOGLE PLAY — PREMIOS DEL GRUPO
+(copiar y pegar en Play Console → Crecimiento → Presencia en Play Store → Ficha principal)
+
+NOMBRE DE LA APP (máx. 30)
+Premios del grupo
+
+DESCRIPCIÓN BREVE (máx. 80)
+Los premios del año de tu grupo: audios, madrugadas, mensajes borrados y más
+
+DESCRIPCIÓN COMPLETA
+¿Quién manda más audios? ¿Quién escribe a las 4 de la mañana? ¿Quién revive el grupo después de horas de silencio? ¿Quién borra mensajes como si nada?
+
+Premios del grupo lee el chat que exportás de tu grupo y arma una entrega de premios del año, con placas listas para subir a tus historias o mandar al mismo grupo.
+
+CÓMO SE USA
+1. En WhatsApp abrí el grupo → menú → Más → Exportar chat → Sin archivos.
+2. En la lista para compartir elegí Premios del grupo.
+3. Listo: mirá los ganadores y compartí las placas.
+
+LOS PREMIOS
+• Alma del grupo: quien más mensajes mandó
+• Audio infinito: más audios
+• Risa fácil: más “jaja”
+• Madrugón: más mensajes antes de las 9
+• Sticker de oro y Paparazzi: más stickers y fotos
+• Influencer: más links
+• Búho: más mensajes de madrugada
+• Resurrección: quien revive el grupo
+• Ametralladora: rachas de mensajes seguidos
+• Arrepentimiento: más mensajes borrados
+• La biblia: los mensajes más largos
+• Corrección: más mensajes editados
+• Bajo perfil: quien menos habla (pero lee todo)
+Además: el año en números, el día más intenso, la palabra y los emojis del año.
+
+TU CHAT NO SALE DE TU CELULAR
+Todo se calcula en el dispositivo. No hay registro, no pedimos permisos y no subimos tus conversaciones a ningún servidor.
+
+GRATIS
+Los premios picantes se desbloquean viendo un video corto.
+
+Premios del grupo es una app independiente y no tiene relación con WhatsApp ni con Meta. WhatsApp es una marca de WhatsApp LLC.
+
+CATEGORÍA: Entretenimiento
+ETIQUETAS sugeridas: Entretenimiento, Social, Humor
+EMAIL DE CONTACTO: (el tuyo)
+SITIO WEB: el link de GitHub Pages (https://TUUSUARIO.github.io/premios-del-grupo/)
+POLÍTICA DE PRIVACIDAD: https://TUUSUARIO.github.io/premios-del-grupo/privacidad.html
+
+GRÁFICOS (carpeta store/)
+• Ícono: icono-play-512.png
+• Gráfico destacado: grafico-destacado-1024x500.png
+• Capturas de teléfono: captura-1.png a captura-5.png
+
+NOTAS DE LA VERSIÓN 1
+Primera versión: 15 premios, placas para historias y compartir el chat directo desde WhatsApp.
+
+
+———————————————————————————————————————
+FORMULARIO "SEGURIDAD DE LOS DATOS" (Contenido de la app → Seguridad de los datos)
+———————————————————————————————————————
+¿Tu app recopila o comparte alguno de los tipos de datos del usuario requeridos? → Sí (lo hace el SDK de anuncios de Google AdMob)
+¿Todos los datos se encriptan en tránsito? → Sí
+¿Ofrecés una forma de pedir que se borren los datos? → No (no guardamos datos propios; el ID de publicidad se borra desde los ajustes de Android)
+
+Tipos de datos a marcar (todos: RECOPILADOS y COMPARTIDOS, NO efímeros, OBLIGATORIOS):
+• Ubicación → Ubicación aproximada (sale de la IP). Fines: Publicidad o marketing · Estadísticas · Prevención de fraudes, seguridad y cumplimiento
+• Actividad en la app → Interacciones con la app. Mismos fines.
+• Información y rendimiento de la app → Registros de fallas y Diagnóstico. Mismos fines.
+• ID del dispositivo u otros IDs → ID del dispositivo u otros IDs. Mismos fines.
+
+NO marcar: mensajes, fotos, contactos, archivos ni nada del chat (el chat se procesa solo en el dispositivo y no se transmite).
+
+
+———————————————————————————————————————
+CUESTIONARIO DE CLASIFICACIÓN DE CONTENIDO (IARC)
+———————————————————————————————————————
+Categoría: Todas las demás tipos de apps (no es juego, ni red social, ni de comunicación)
+Violencia, miedo, sexualidad, apuestas, drogas, lenguaje vulgar provisto por la app: No
+¿Los usuarios pueden interactuar o intercambiar contenido entre ellos dentro de la app? → No
+¿Comparte la ubicación del usuario con otros usuarios? → No
+¿Permite compras digitales? → No
+¿Contiene anuncios? → Sí (en "Anuncios" de Contenido de la app también marcá "Sí, mi app contiene anuncios")
+
+
+———————————————————————————————————————
+PÚBLICO OBJETIVO
+———————————————————————————————————————
+Edades: 13 a 15, 16 a 17 y 18 o más (NO marcar menores de 13)
+¿Podría atraer a niños sin querer? → No
+
+
+———————————————————————————————————————
+OTRAS DECLARACIONES
+———————————————————————————————————————
+• ID de publicidad: Sí, la app usa el ID de publicidad → Fin: Publicidad o marketing
+• Acceso a la app: Toda la funcionalidad está disponible sin restricciones (no hay login)
+• App gubernamental / financiera / de salud / noticias: No

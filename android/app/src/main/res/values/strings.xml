@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Premios del grupo</string>
+    <string name="title_activity_main">Premios del grupo</string>
+    <string name="package_name">app.premiosdelgrupo</string>
+    <string name="custom_url_scheme">app.premiosdelgrupo</string>
+    <string name="share_label">Premios del grupo</string>
+</resources>

@@ -1,0 +1,26 @@
+{
+  "name": "premios-del-grupo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premios del grupo: entrega de premios del año a partir del chat exportado de un grupo",
+  "scripts": {
+    "sync": "cap sync android",
+    "icons": "capacitor-assets generate --android"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^9.0.1",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "@capgo/capacitor-share-target": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "jszip": "^3.10.1"
+  }
+}
